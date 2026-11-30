@@ -15,26 +15,26 @@
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts"
   },
   "dependencies": {
-    "@ai-sdk/google": "4.0.123",
-    "@ai-sdk/groq": "4.0.86",
-    "@ai-sdk/react": "4.0.182",
+    "@ai-sdk/google": "4.0.128",
+    "@ai-sdk/groq": "4.0.88",
+    "@ai-sdk/react": "4.0.188",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.2",
-    "ai": "7.0.178",
+    "ai": "7.0.183",
     "class-variance-authority": "0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "1.77.0",
+    "lucide-react": "1.82.0",
     "next": "16.4.6",
     "radix-ui": "1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "6.39.0",
+    "resend": "6.40.1",
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^22.20.5",
@@ -47,7 +47,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@10.28.0",
   "engines": {
