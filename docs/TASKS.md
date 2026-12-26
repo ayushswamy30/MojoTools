@@ -17,13 +17,13 @@
 > **Progress (09 Nov 2026):** Phases 1–4 built with demo content and merged to `main`; owner feedback rounds 3–5 applied (T4.14–T4.16). A preview runs at [mojotools.vercel.app](https://mojotools.vercel.app) (`noindex`). Open: owner inputs (Phase 0), owner's own accounts (T1.10), real content (Phase 5).
 
 ## Phase 0 — Inputs & decisions for R0 (owner)
-- [ ] **T0.1** Confirm R0 defaults: stack (Next.js + Supabase + Vercel), English only, enquiries by email + database (no admin inbox), hero slides in code. → [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md)
+- [ ] **T0.1** Confirm R0 defaults: stack (Next.js + Supabase + Cloudflare), English only, enquiries by email + database (no admin inbox), hero slides in code. → [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md)
 - [ ] **T0.2** Supply brand assets: Mojo Tools logo (SVG) and brand colours → update `DESIGN.md §2` tokens **and re-run the contrast table**.
 - [ ] **T0.3** Supply business details: legal name, GSTIN, address(es), hours, phone, WhatsApp, email; **domain + business email**.
 - [ ] **T0.4** Supply About Us content (story, purpose, mission, values, timeline), real stats, team/warehouse photos, real testimonials (if any).
 - [ ] **T0.5** Supply the brand list + logos + product types per brand, and mark **which brands Mojo is formally authorised for**; top-level categories with one image each; hero images/slogans.
 - [x] **T0.6** ~~Response promise~~ (✅ within 1 working day) · ~~launch date~~ (✅ public launch with R1, within 3 months) · still open: who receives enquiry alerts, marketing budget tier ([`LAUNCH-PLAN.md §10`](LAUNCH-PLAN.md#10-next-steps)).
-- [ ] **T0.7** Create accounts: GitHub repo access, Vercel, Supabase, Resend, Cloudflare Turnstile, Google Analytics 4, Google Search Console, Sentry, Google Business Profile.
+- [ ] **T0.7** Create accounts: GitHub repo access, Cloudflare (Workers + Turnstile), Supabase, Resend, Google Analytics 4, Google Search Console, Sentry, Google Business Profile.
 - [ ] **T0.8** Run Claude Design prompts **0, 1-R0, 2, 3, 4, 5, 19** from `DESIGN.md §7`; export approved designs to `design/`.
 
 ## Phase 1 — Project setup
@@ -36,7 +36,7 @@
 - [ ] **T1.7** next-intl with `[locale]` segment and **`localePrefix: 'as-needed'`** (EN only; HI scaffold, hidden). 🟡 Done with Next.js built-in i18n instead of next-intl (DECISIONS D20).
 - [x] **T1.8** Vitest + Playwright + `@axe-core/playwright` configured, with one sample test each. ✅
 - [x] **T1.9** GitHub Actions CI: typecheck, lint, unit tests, build, Playwright smoke + axe (fail on serious/critical). ✅ `.github/workflows/ci.yml`
-- [ ] **T1.10** Vercel project linked; preview deployments per PR; Sentry + Vercel Analytics; security headers. ⏳ Needs the owner's Vercel/Sentry accounts (T0.7).
+- [ ] **T1.10** Cloudflare Worker linked to the repo (D36); preview deployments per PR; Sentry; security headers. ⏳ Needs the owner's Cloudflare/Sentry accounts (T0.7).
 - [x] **T1.11** Add `CLAUDE.md` at the repo root pointing to `docs/README.md` and `RULES.md §0`. (The docs are already in `docs/`.) ✅
 
 **Exit:** empty app deploys to preview with tokens, fonts and CI green (incl. axe).
@@ -89,7 +89,7 @@
 - [ ] **T5.2** Performance pass: Core Web Vitals green on mobile for all R0 pages.
 - [ ] **T5.3** Accessibility audit: axe + keyboard + 200 % zoom + NVDA / VoiceOver / TalkBack; fix all AA issues.
 - [ ] **T5.4** Security pass: RLS review, headers (CSP, HSTS), secret scan, dependency audit, rate limits verified.
-- [ ] **T5.5** Preview protection (Vercel password / deployment protection) and `noindex` on all preview URLs. *(Domain, DNS and production keys moved to T17.8.)*
+- [ ] **T5.5** Preview protection (Cloudflare Access) and `noindex` on all preview URLs. *(Domain, DNS and production keys moved to T17.8.)*
 - [ ] **T5.6** Check GA4 events and UTM capture on the preview with test traffic. *(Production tracking QA moved to T17.8.)*
 - [ ] **T5.7** Owner walkthrough of every R0 page on the preview; collect changes.
 - [ ] **T5.8** Short guide for sales: handling enquiry emails and updating `status`.

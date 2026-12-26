@@ -11,7 +11,7 @@
 
 - **One Next.js application** (App Router, TypeScript) serves three surfaces through route groups: the **presentation site** (R0), the **shop** (R1) and the **admin panel** (R1).
 - **Supabase** provides Postgres (data + full-text search), Auth (email/password, Google; phone OTP in R2), Storage (images, PDFs, attachments) and Row-Level Security.
-- **Vercel** hosts the app (edge CDN, ISR caching, cron).
+- **Cloudflare Workers** hosts the app through the OpenNext adapter (static assets on the CDN, image resizing through the Images binding) — DECISIONS D36.
 - Third parties: **Resend** (email), **Cloudflare Turnstile** (captcha), **Google Maps** embed, **GA4** + **Sentry** (R0); **Razorpay** (payments, R1); **MSG91 / WhatsApp Cloud API** (OTP + notifications, R2); shipping aggregator (R2); Tally/ERP (R3).
 
 ```mermaid
@@ -22,9 +22,9 @@ flowchart LR
     ADM[Admin & staff]
   end
 
-  subgraph Vercel
+  subgraph Cloudflare
     APP[Next.js app<br/>RSC + Server Actions + Route Handlers]
-    CDN[(Edge cache / ISR)]
+    CDN[(Static assets / CDN)]
   end
 
   subgraph Supabase
@@ -70,7 +70,8 @@ flowchart LR
 | i18n | Next.js built-in: `app/[lang]` + `proxy.ts` rewrite + `next/root-params` + `src/i18n/messages/*.json` (EN unprefixed; HI under `/hi` in R2) — DECISIONS D20 | UI strings only; no URL change when Hindi is added |
 | Testing | Vitest (unit), Playwright (e2e) + **`@axe-core/playwright`** (accessibility), Supabase local for DB tests | |
 | Quality | ESLint (+ **`eslint-plugin-jsx-a11y`**), Prettier, TypeScript, Husky + lint-staged, commitlint, GitHub Actions | |
-| Monitoring | Vercel Analytics, Sentry, GA4 (consent-gated) | |
+| Hosting | Cloudflare Workers + `@opennextjs/cloudflare` (`wrangler.jsonc`, `open-next.config.ts`) | DECISIONS D36 |
+| Monitoring | Workers Logs, Sentry, GA4 (consent-gated) | |
 
 ## 3. Route map
 
@@ -365,12 +366,32 @@ Every transition writes an `order_events` row and may trigger email.
 | Env | Hosting | Database | Notes |
 |---|---|---|---|
 | Local | `next dev` | Supabase CLI local stack | seed data |
-| Preview | Vercel preview per PR | Supabase branch | test keys; Turnstile test keys |
-| Production | Vercel prod | Supabase prod | live keys, daily backups (PITR) |
+| Local Worker | `pnpm cf:build && pnpm cf:preview` | — | Same runtime as production; the e2e suite runs here |
+| Preview | Cloudflare Worker `www` at `www.mojotools.workers.dev`, free plan | Supabase branch | test keys; Turnstile test keys; `noindex` |
+| Production | Cloudflare Worker on the owner's domain, Workers Paid | Supabase prod | live keys, daily backups (PITR) |
 
 CI (GitHub Actions): typecheck → lint (incl. jsx-a11y) → unit tests → build → Playwright smoke + **axe** on preview (fail on serious/critical violations).
 
-**Public contact details:** `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_CONTACT_WHATSAPP` and `NEXT_PUBLIC_CONTACT_EMAIL` are set in Vercel and `.env.local`, never in the repo. They are built into the pages, so changing them needs a redeploy. Without them the site shows reserved demo values.
+**Public contact details:** `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_CONTACT_WHATSAPP` and `NEXT_PUBLIC_CONTACT_EMAIL` are set in Cloudflare (build variables) and `.env.local`, never in the repo. They are built into the pages, so changing them needs a redeploy. Without them the site shows reserved demo values.
+
+### Deploying to Cloudflare
+
+Workers Builds (Cloudflare dashboard, connected to the GitHub repo) builds and deploys `main`:
+
+| Setting | Value |
+|---|---|
+| Worker name | `www` (must match `wrangler.jsonc`) |
+| Account workers.dev subdomain | `mojotools` |
+| Build command | `pnpm cf:build` |
+| Deploy command | `pnpm cf:deploy` (not plain `wrangler deploy`) |
+| Build variables | every `NEXT_PUBLIC_*` in `.env.example`; they are baked into the pages, so a change needs a rebuild |
+| Worker secrets | everything under "Server only" and "AI assistant" in `.env.example` |
+
+- **Free plan limits:** 10 ms CPU per request, 100,000 requests a day and 5,000 image transformations a month. Prerendered pages are served without starting Next.js; `/products` and `/quote` render per request. Move to Workers Paid before the public launch.
+- **Images:** product photos and brand logos are served as they are (small WebPs, `unoptimized`); only the large photos are resized.
+- **Page cache is read-only.** Pages change only on deploy. R1 needs an R2 or KV cache before using `revalidateTag`.
+- **Headers:** `next.config.ts` headers cover pages; `public/_headers` covers static files.
+- **Visitor IP:** always use `clientIp()` from `src/lib/client-ip.ts`, never `x-forwarded-for` directly.
 
 ## 10. Integrations
 
@@ -379,7 +400,7 @@ CI (GitHub Actions): typecheck → lint (incl. jsx-a11y) → unit tests → buil
 | Resend | R0 | Enquiry alerts, auto-replies; transactional email from R1 |
 | Cloudflare Turnstile | R0 | Captcha (managed mode) |
 | Google Maps embed | R0 | Contact page (with text address + directions link) |
-| GA4 + Vercel Analytics + Sentry | R0 | Analytics (consent-gated), errors |
+| GA4 + Sentry | R0 | Analytics (consent-gated), errors |
 | Google Gemini **or** Groq (AI SDK v7) | R0 | Mojo Mitra assistant (§14) |
 | Google Search Console | R0 | Indexing, sitemap |
 | Razorpay | R1 | Online payments, refunds |
@@ -417,7 +438,7 @@ Supports the launch campaign targets in [`LAUNCH-PLAN.md`](LAUNCH-PLAN.md).
 | Tables | `brands`, `categories` (top level, `is_active`), `enquiries`, `newsletter_subscribers` |
 | Buckets | `public-media`, `enquiry-attachments` |
 | Features | `enquiries`, `content`, `analytics` |
-| Integrations | Resend, Turnstile, Maps, GA4, Sentry, Vercel Analytics, Search Console |
+| Integrations | Resend, Turnstile, Maps, GA4, Sentry, Search Console |
 | **Not used in R0** | Supabase Auth, Razorpay, react-pdf, SheetJS, search, MSG91, carts/orders/RFQ/quotes/invoices tables, cron, admin panel |
 
 Built so R1 slots in without migration: same codebase, same URLs, the `brands` schema is final, and enquiries convert to RFQs.

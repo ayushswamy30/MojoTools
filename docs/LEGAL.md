@@ -43,10 +43,10 @@
 ## 4. Launch set-up checklist (T17)
 
 - [ ] Google Analytics: set data retention to **14 months** (the privacy policy says so) and switch off Google Signals and ads personalisation.
-- [ ] Sign the data-processing terms of Vercel, Supabase, Resend, Cloudflare and Google (most are click-through in each dashboard).
+- [ ] Sign the data-processing terms of Cloudflare, Supabase, Resend and Google (most are click-through in each dashboard).
 - [ ] Supabase region: prefer **Mumbai (ap-south-1)**; otherwise the privacy policy's "outside India" section already covers it.
 - [ ] Keep server and access logs at least **1 year** (DPDP Rules), then delete.
-- [ ] Add Vercel Analytics or Sentry only after updating the privacy and cookie policies.
+- [ ] Add Cloudflare Web Analytics or Sentry only after updating the privacy and cookie policies.
 - [ ] Write down a breach-response contact and steps (who tells the Data Protection Board and affected people).
 - [ ] Re-run this checklist when R1 adds accounts, payments (Razorpay), invoices and product pages.
 

@@ -21,8 +21,8 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // `cacheComponents` and `partialPrefetching` are off: OpenNext on Cloudflare does not fully
+  // support them yet, and unknown brand pages answered 200 instead of 404 (DECISIONS D36).
   experimental: {
     // Enquiry attachments are up to 10 MB (RULES §5); leave room for multipart overhead.
     serverActions: { bodySizeLimit: '11mb' },

@@ -12,12 +12,10 @@ export type ProductLabels = { priceOnRequest: string; plusGst: string; off: stri
 export function ProductVisual({
   product,
   icon,
-  sizes,
   className,
 }: {
   product: Product
   icon: CategoryIcon
-  sizes: string
   className?: string
 }) {
   return (
@@ -26,8 +24,9 @@ export function ProductVisual({
     >
       {product.image ? (
         <div className="relative min-h-0 flex-1 bg-white">
-          {/* Empty alt: the product name is the adjacent text. */}
-          <Image src={product.image} alt="" fill sizes={sizes} className="object-contain p-3" />
+          {/* Empty alt: the product name is the adjacent text. Unoptimized: the files are already
+              small WebPs, and resizing 500+ of them would use up Cloudflare's monthly allowance. */}
+          <Image src={product.image} alt="" fill unoptimized className="object-contain p-3" />
         </div>
       ) : (
         <div className="grid flex-1 place-items-center p-6">
@@ -97,7 +96,6 @@ export function ProductCard({
       <ProductVisual
         product={product}
         icon={icon}
-        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
         className="aspect-[4/5] transition-shadow duration-200 ease-brand group-hover:shadow-hover"
       />
       <h3 className="mt-3 border-b border-steel-200 pb-1 font-sans text-sm leading-snug font-bold text-ink-900 underline-offset-4 group-hover:underline">

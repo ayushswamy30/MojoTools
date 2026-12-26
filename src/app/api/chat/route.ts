@@ -7,6 +7,7 @@ import {
   type UIMessage,
 } from 'ai'
 import { z } from 'zod'
+import { clientIp } from '@/lib/client-ip'
 import { logger } from '@/lib/logger'
 import { rateLimit } from '@/lib/rate-limit'
 import { MAX_MESSAGE_CHARS, MAX_MESSAGES } from '@/features/assistant/config'
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
   const ai = getAssistantModel()
   if (!ai) return Response.json({ error: 'assistant_disabled' }, { status: 503 })
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+  const ip = clientIp(request.headers) ?? 'unknown'
   if (!rateLimit(`chat:${ip}`, 20, 60_000)) {
     return Response.json({ error: 'rate_limited' }, { status: 429 })
   }

@@ -31,12 +31,15 @@ pnpm dev            # http://localhost:3000
 
 No accounts or keys are needed: without them the site runs in **demo mode** (enquiries are validated but not stored or emailed). Copy `.env.example` to `.env.local` to connect Supabase, Resend, Turnstile and GA4.
 
-| Command                           | What it does                                                        |
-| --------------------------------- | ------------------------------------------------------------------- |
-| `pnpm typecheck`                  | Route types + TypeScript                                            |
-| `pnpm lint` / `pnpm format:check` | ESLint (incl. accessibility rules) / Prettier                       |
-| `pnpm test`                       | Unit tests (Vitest, 25)                                             |
-| `pnpm build && pnpm test:e2e`     | Browser tests + axe checks (Playwright, 72 across desktop + mobile) |
+| Command                            | What it does                                                   |
+| ---------------------------------- | -------------------------------------------------------------- |
+| `pnpm typecheck`                   | Route types + TypeScript                                       |
+| `pnpm lint` / `pnpm format:check`  | ESLint (incl. accessibility rules) / Prettier                  |
+| `pnpm test`                        | Unit tests (Vitest)                                            |
+| `pnpm cf:build && pnpm test:e2e`   | Browser tests + axe checks against the built Cloudflare Worker |
+| `pnpm cf:build && pnpm cf:preview` | Run the site locally in Cloudflare's runtime                   |
+
+Hosting: Cloudflare Workers. Deploy settings are in [`docs/ARCHITECTURE.md §9`](docs/ARCHITECTURE.md#9-environments--deployment).
 
 Database: `supabase/migrations/` (schema + RLS), `supabase/seed.sql` (demo data), `supabase/tests/` (RLS tests, `supabase test db`).
 

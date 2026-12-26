@@ -64,7 +64,6 @@ export function ProductDialog({
             <ProductVisual
               product={product}
               icon={icon}
-              sizes="(min-width: 768px) 512px, 100vw"
               className="aspect-square rounded-none md:aspect-auto md:min-h-[32rem]"
             />
             <div className="flex flex-col p-6 md:p-10">

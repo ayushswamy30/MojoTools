@@ -13,8 +13,9 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    // Runs against the production build (`pnpm build` first); demo mode, no external services.
-    command: `pnpm start --port ${PORT}`,
+    // Runs the built Worker in Cloudflare's local runtime (`pnpm cf:build` first), because that is
+    // what we ship; demo mode, no external services.
+    command: `pnpm cf:preview --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

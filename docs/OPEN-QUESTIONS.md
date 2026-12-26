@@ -10,7 +10,7 @@ Legend: 🟡 a default is in place and work can proceed (please confirm) · ❓ 
 | # | Question | Default / note | Status | Blocks |
 |---|----------|----------------|--------|--------|
 | Q4 | Domain name and business email? | — | ❓ | T5.5, QR print in the launch plan |
-| Q5 | Confirm the stack: Next.js + Supabase + Vercel | As documented | 🟡 | T1.1 |
+| Q5 | Confirm the stack: Next.js + Supabase + Cloudflare | As documented | 🟡 | T1.1 |
 | R0-1 | English only for R0? | ✅ Yes (owner, 09 Oct); Hindi in R2 | ✅ | — |
 | R0-2 | Enquiries handled by email + database (no admin inbox until R1)? | ✅ Yes (owner, 09 Oct) | ✅ | T4.4 |
 | R0-3 | Hero slides and site copy fixed in code until R1? | Yes | 🟡 | T4.1 |

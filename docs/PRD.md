@@ -242,7 +242,7 @@ English URLs carry **no locale prefix**; Hindi (R2) lives under `/hi/...` (see [
 
 | # | Item | Status |
 |---|---|---|
-| 1 | Stack: Next.js + Supabase + Vercel | 🟡 |
+| 1 | Stack: Next.js + Supabase + Cloudflare | 🟡 |
 | 2 | R1 B2B set: **RFQ + GST invoices + business account verification**; tier/customer pricing in R2; credit terms in R3 | ✅ |
 | 3 | Payments: Razorpay + NEFT on proforma in R1; COD for B2C in R2 | 🟡 |
 | 4 | Inventory master = website admin, with CSV/XLSX import (no ERP sync until R3). Is Tally used? | 🟡 ❓ |

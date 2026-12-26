@@ -27,7 +27,7 @@ export function BrandCard({ brand, onDark }: { brand: Brand; onDark?: boolean })
         )}
       >
         {brand.logo ? (
-          <Image src={brand.logo} alt="" fill sizes="192px" className="object-contain p-1.5" />
+          <Image src={brand.logo} alt="" fill unoptimized className="object-contain p-1.5" />
         ) : (
           brand.name
         )}

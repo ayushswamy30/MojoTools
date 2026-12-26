@@ -199,7 +199,7 @@ export const policies: Policy[] = [
           'We do not sell your personal data. We share it only with service providers who process it for us under contract, and only for the purposes above:',
           {
             list: [
-              'Vercel: hosts this website.',
+              'Cloudflare: hosts this website.',
               'Supabase: stores enquiries, attachments and newsletter sign-ups.',
               'Resend: sends our emails, including the copy of your enquiry.',
               'Cloudflare Turnstile: checks that a form is sent by a person, not a bot.',

@@ -6,6 +6,6 @@ Report them privately through this repository's **Security** tab, using **Report
 
 ## For contributors
 
-- Never commit secrets, `.env` files, or real phone numbers and email addresses. Put them in Vercel or `.env.local`.
+- Never commit secrets, `.env` files, or real phone numbers and email addresses. Put them in Cloudflare (build variables or Worker secrets) or `.env.local`.
 - If a secret is committed, revoke it first. Removing it from a later commit does not remove it from git history.
 - Changes reach `main` only through a pull request with passing checks.

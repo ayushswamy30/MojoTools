@@ -2,6 +2,7 @@
 
 import { cookies, headers } from 'next/headers'
 import { z } from 'zod'
+import { clientIp } from '@/lib/client-ip'
 import { logger } from '@/lib/logger'
 import { rateLimit } from '@/lib/rate-limit'
 import { verifyTurnstile } from '@/lib/turnstile'
@@ -10,11 +11,6 @@ import { notifyEnquiry } from './notify'
 import { enquiryFromFormData, enquirySchema, validateAttachment, type FieldErrors } from './schema'
 import type { EnquiryState, NewsletterState } from './state'
 import { saveEnquiry, saveSubscriber } from './store'
-
-async function clientIp() {
-  const h = await headers()
-  return h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? h.get('x-real-ip') ?? null
-}
 
 /**
  * Public enquiry form (ARCHITECTURE §6.0): validate → rate limit → captcha → store → notify.
@@ -28,7 +24,7 @@ export async function submitEnquiry(
   const values = Object.fromEntries(
     Object.entries(raw).filter(([, v]) => typeof v === 'string') as [string, string][],
   )
-  const ip = await clientIp()
+  const ip = clientIp(await headers())
 
   const parsed = enquirySchema.safeParse(raw)
   const fileEntry = formData.get('attachment')
@@ -91,7 +87,7 @@ export async function subscribeNewsletter(
 ): Promise<NewsletterState> {
   const rawEmail = formData.get('email')
   const email = typeof rawEmail === 'string' ? rawEmail.slice(0, 254) : ''
-  const ip = await clientIp()
+  const ip = clientIp(await headers())
   if (!rateLimit(`newsletter:${ip ?? 'unknown'}`)) return { status: 'error', email }
   const parsed = subscriberSchema.safeParse({
     email: rawEmail,

@@ -22,7 +22,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm test
-      - run: pnpm build
+      - run: pnpm cf:build
       - run: pnpm exec playwright install --with-deps chromium
       - name: E2E + accessibility (axe, WCAG 2.2 AA)
         run: pnpm test:e2e

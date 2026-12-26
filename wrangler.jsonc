@@ -1,0 +1,18 @@
+{
+  // Cloudflare Workers config (ARCHITECTURE §9). Served at www.mojotools.workers.dev:
+  // "www" is this Worker's name, "mojotools" is the account's workers.dev subdomain.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "www",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  // Keep variables set in the dashboard when deploying.
+  "keep_vars": true,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Resizes images for next/image.
+  "images": { "binding": "IMAGES" },
+  // OpenNext calls the Worker itself; must match "name".
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "www" }],
+  "observability": { "enabled": true },
+}
